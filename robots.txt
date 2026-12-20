@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://us509.github.io/books/sitemap.xml
