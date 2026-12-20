@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>US Books Hub — Free Online Books, PDFs &amp; Urdu Stories</title>
+  <meta name="description" content="Read and download free Islamic books PDF (Anbiya, Sahaba, Auliya, Masnoon Duain), Sabaq Amoz &amp; Funny stories, and History &amp; Science books at US Books Hub.">
+  <meta name="keywords" content="US Books Hub, Free Urdu Books PDF, Islami Kitabein, Anbiya, Sahaba, Auliya, Sabaq Amoz Kahaniyan, Funny Stories">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="US Books Hub — Free Online Books &amp; Stories">
+  <meta property="og:description" content="Free digital library for Islamic books, PDFs, moral stories, comedy stories, kids tales &amp; history. Read online page-by-page or download free.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <!-- Live Dynamic Welcome Greeting + Day & Date Strip -->
+      <div class="welcome-bar">
+        <span id="welcomeGreet" class="welcome-greet">Welcome!</span>
+        <span id="welcomeDate" class="welcome-date">Loading date...</span>
+      </div>
+
+      <div class="header-row">
+        <a class="brand" href="./">
+          <span class="brand-mark">US</span>
+          <span>
+            US Books Hub
+            <span class="brand-sub">Free Books, PDFs &amp; Stories</span>
+          </span>
+        </a>
+        <button id="themeBtn" class="theme-pill" type="button">Light</button>
+      </div>
+
+      <!-- Fixed Top Category & Sub-Category Smart Search Bar -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <button id="searchScopeBtn" class="search-scope-btn" type="button" title="Select Category">All</button>
+          <input id="searchInput" type="search" placeholder="Search all books, PDFs &amp; stories..." aria-label="Search books">
+          <button id="searchClear" class="search-clear" type="button">Clear</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Category Title + Total Count + Ordered Sub-Categories -->
+    <section class="cat-banner">
+      <div class="cat-banner-top">
+        <h1 id="catBannerTitle">All Books &amp; Stories</h1>
+        <span id="catTotalBadge" class="cat-total-badge">Loading...</span>
+      </div>
+      <div id="subcatStrip" class="subcat-strip"></div>
+    </section>
+
+    <!-- Safe Fixed Ad Slot #1 (OFF by default until enabled in ads-config.js) -->
+    <div id="homeTopAdSlot" class="ad-slot-wrap"></div>
+
+    <section id="bookGrid" class="book-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Permanently Fixed 4-Button Bottom Bar (Elevated Safely Above Phone Home Bar) -->
+  <nav class="bottom-nav-wrap" aria-label="Main Navigation">
+    <div class="bottom-nav">
+      <button id="navCat" class="nav-btn active" type="button">
+        <span class="nav-ico">&#9776;</span>
+        <span>Categories</span>
+      </button>
+      <button id="navSaved" class="nav-btn" type="button">
+        <span id="savedBadge" class="nav-badge">0</span>
+        <span class="nav-ico">&#9733;</span>
+        <span>Saved</span>
+      </button>
+      <button id="navContinue" class="nav-btn" type="button">
+        <span class="nav-ico">&#9654;</span>
+        <span>Continue</span>
+      </button>
+      <button id="navMenu" class="nav-btn" type="button">
+        <span class="nav-ico">&#8962;</span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Book Detail Modal (Name + Description + 4 Buttons: Open, Save, Download, Share) -->
+  <div id="detailModal" class="overlay" aria-hidden="true">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-head">
+        <h2 id="detailHeadTitle">Book Details</h2>
+        <button class="close-btn" type="button" data-close="detailModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="detailBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Short Link Share Modal -->
+  <div id="shareModal" class="overlay" aria-hidden="true">
+    <div class="modal-box" style="max-width:430px;">
+      <div class="modal-head">
+        <h2>Share Book Link</h2>
+        <button class="close-btn" type="button" data-close="shareModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="shareBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Page-by-Page Online Reader Modal (Previous / Go to Page / Next) -->
+  <div id="readerModal" class="overlay" aria-hidden="true">
+    <div class="modal-box" style="max-width:740px;">
+      <div class="modal-head">
+        <h2 id="readerTitle">Book Reader</h2>
+        <button class="close-btn" type="button" data-close="readerModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="readerBody" class="modal-body"></div>
+      <div class="reader-footer-nav">
+        <button id="rdPrevBtn" class="btn btn-outline" type="button">← Previous</button>
+        <button id="rdGotoBtn" class="btn btn-amber" type="button">Go to Page</button>
+        <button id="rdNextBtn" class="btn btn-green" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Second Download Gate Modal -->
+  <div id="dlModal" class="overlay" aria-hidden="true">
+    <div class="modal-box" style="max-width:450px;">
+      <div class="modal-head">
+        <h2 id="dlTitle">Download Book</h2>
+        <button class="close-btn" type="button" data-close="dlModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="dlBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Categories & Sub-Categories Picker Modal -->
+  <div id="catModal" class="overlay" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Select Category &amp; Sub-Category</h2>
+        <button class="close-btn" type="button" data-close="catModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="catList" class="modal-body list-stack"></div>
+    </div>
+  </div>
+
+  <!-- Saved Books Modal -->
+  <div id="savedModal" class="overlay" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Saved Books</h2>
+        <button class="close-btn" type="button" data-close="savedModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="savedList" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Continue Reading Modal (Resume or Delete History) -->
+  <div id="continueModal" class="overlay" aria-hidden="true">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <h2>Continue Reading</h2>
+        <button class="close-btn" type="button" data-close="continueModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="continueBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Main Menu Modal -->
+  <div id="menuModal" class="overlay" aria-hidden="true">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <h2>US Books Hub — Menu</h2>
+        <button class="close-btn" type="button" data-close="menuModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body list-stack">
+        <button id="menuHomeBtn" class="list-item-btn" type="button"><span>Back to Home (All Books)</span><span>→</span></button>
+        <button id="menuThemeBtn" class="list-item-btn" type="button"><span>Switch Light / Dark Mode</span><span>◐</span></button>
+        <button id="menuAboutBtn" class="list-item-btn" type="button"><span>About US Books Hub (Description)</span><span>i</span></button>
+        <button id="menuFeedbackBtn" class="list-item-btn" type="button"><span>Feedback / Request a Book</span><span>✎</span></button>
+        <button id="menuPrivacyBtn" class="list-item-btn" type="button"><span>Privacy Policy</span><span>§</span></button>
+        <button id="menuDmcaBtn" class="list-item-btn" type="button"><span>Copyright &amp; DMCA</span><span>©</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info / About / Feedback Modal -->
+  <div id="infoModal" class="overlay" aria-hidden="true">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <h2 id="infoTitle">Info</h2>
+        <button class="close-btn" type="button" data-close="infoModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="infoBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- PDF.js for true Page-by-Page PDF Reading (graceful fallback built-in) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="ads-config.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
